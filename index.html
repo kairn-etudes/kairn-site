@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Kairn — Mon espace de travail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Kairn, accueil">
+        <span class="brand-mark">k</span>
+        <span>Kairn<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="sidebar-label">ESPACE DE TRAVAIL</div>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="#accueil"><span class="nav-icon">⌂</span>Vue d'ensemble</a>
+        <a class="nav-link" href="#devoirs"><span class="nav-icon">▤</span>Mes devoirs<span class="nav-count">4</span></a>
+        <a class="nav-link" href="#revisions"><span class="nav-icon">◷</span>Révisions</a>
+        <a class="nav-link" href="#planning"><span class="nav-icon">▦</span>Mon planning</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-spark">✳</span>
+        <p class="note-title">Un pas après l'autre.</p>
+        <p class="note-copy">Tu avances déjà, même les petits jours.</p>
+        <div class="note-decoration" aria-hidden="true"></div>
+      </div>
+
+      <a class="profile" href="#profil">
+        <span class="avatar">ML</span>
+        <span class="profile-copy"><strong>Manon L.</strong><small>3ème · Collège</small></span>
+        <span class="profile-menu" aria-hidden="true">···</span>
+      </a>
+    </aside>
+
+    <main class="main-content" id="accueil">
+      <header class="topbar">
+        <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Mon espace <span>/</span> <strong>Vue d'ensemble</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <button class="icon-button" type="button" aria-label="Notifications">♧<i></i></button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow"><span id="today-date"></span><span class="eyebrow-dot"></span> TA JOURNÉE, EN MIEUX</p>
+          <h1>Bonjour Manon <span class="wave">✳</span></h1>
+          <p class="welcome-copy">On s'organise tranquillement ? Il te reste <strong id="remaining-count">4 devoirs</strong> cette semaine.</p>
+        </div>
+        <div class="streak-card">
+          <span class="streak-icon">✦</span>
+          <div><strong>3 jours</strong><small>de suite au rendez-vous</small></div>
+          <span class="streak-spark">✳</span>
+        </div>
+      </section>
+
+      <section class="overview-grid" aria-label="Résumé de la semaine">
+        <article class="overview-card focus-card">
+          <div class="card-topline"><span>À FAIRE CETTE SEMAINE</span><span class="tiny-icon">↗</span></div>
+          <div class="overview-number"><span id="task-count">4</span><span class="number-suffix"> tâches</span></div>
+          <div class="card-bottom"><span class="progress-track"><span class="progress-fill" id="task-progress"></span></span><span id="task-progress-label">0 sur 4 terminée</span></div>
+        </article>
+        <article class="overview-card">
+          <div class="card-topline"><span>PROCHAINE ÉCHÉANCE</span><span class="mini-calendar" id="next-deadline-day"></span></div>
+          <div class="overview-number subject-number">Mathématiques</div>
+          <div class="card-bottom"><span class="subject-dot"></span><span>Aujourd'hui · Exercices 12, 14</span></div>
+        </article>
+        <article class="overview-card">
+          <div class="card-topline"><span>TEMPS DE RÉVISION</span><span class="tiny-icon">◷</span></div>
+          <div class="overview-number">1h 20<span class="number-suffix"> cette semaine</span></div>
+          <div class="card-bottom"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Tu es sur ta lancée</span></div>
+        </article>
+      </section>
+
+      <section class="panel calendar-panel" id="planning">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">GARDER LE BON RYTHME</p>
+            <h2>Mon planning <span class="calendar-range" id="calendar-range"></span></h2>
+          </div>
+          <div class="calendar-controls">
+            <button class="calendar-arrow" type="button" id="previous-week" aria-label="Semaine précédente">‹</button>
+            <button class="calendar-today" type="button" id="current-week">Aujourd'hui</button>
+            <button class="calendar-arrow" type="button" id="next-week" aria-label="Semaine suivante">›</button>
+          </div>
+        </div>
+        <div class="calendar-days" id="calendar-days" aria-label="Jours de la semaine"></div>
+        <div class="agenda-row" id="agenda-row" aria-live="polite"></div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel homework-panel" id="devoirs">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">ON S'Y MET ?</p>
+              <h2>Mes devoirs <span class="heading-count">04</span></h2>
+            </div>
+            <a class="text-link" href="#devoirs">Voir tout <span>↗</span></a>
+          </div>
+
+          <div class="homework-list">
+            <label class="homework-item">
+              <input type="checkbox">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-subject math">MA</span>
+              <span class="task-details"><strong>Exercices 12, 14 et 18</strong><small>Mathématiques <span>·</span> Chapitre 6</small></span>
+              <span class="due-tag due-today" data-days-until="0"></span>
+            </label>
+            <label class="homework-item">
+              <input type="checkbox">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-subject french">FR</span>
+              <span class="task-details"><strong>Rédaction : un souvenir d'enfance</strong><small>Français <span>·</span> 20 lignes minimum</small></span>
+              <span class="due-tag" data-days-until="1"></span>
+            </label>
+            <label class="homework-item">
+              <input type="checkbox">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-subject history">HG</span>
+              <span class="task-details"><strong>Relire la leçon sur la République</strong><small>Histoire-géo <span>·</span> Leçon 4</small></span>
+              <span class="due-tag" data-days-until="2"></span>
+            </label>
+            <label class="homework-item">
+              <input type="checkbox">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-subject english">AN</span>
+              <span class="task-details"><strong>Apprendre les verbes irréguliers</strong><small>Anglais <span>·</span> Liste B</small></span>
+              <span class="due-tag" data-days-until="3"></span>
+            </label>
+          </div>
+          <div class="homework-footer"><span class="footer-star">✳</span> Un devoir terminé, c'est déjà une belle avancée.</div>
+        </section>
+
+        <section class="panel revision-panel" id="revisions">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">PETIT RAPPEL</p>
+              <h2>À réviser</h2>
+            </div>
+            <button class="more-button" type="button" aria-label="Plus d'options">···</button>
+          </div>
+          <div class="revision-feature">
+            <div class="revision-illustration" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="planet">✦</span></div>
+            <span class="revision-label">CONTRÔLE À VENIR</span>
+            <h3>Les fractions</h3>
+            <p>Mathématiques <span>·</span> <span id="revision-date"></span></p>
+            <div class="revision-progress"><div><span>Préparation</span><strong>À commencer</strong></div><span class="revision-track"><i></i></span></div>
+          </div>
+          <button class="revision-link" id="plan-revision" type="button">Prévoir une session de révision <span>→</span></button>
+          <div class="next-session" id="next-session" aria-live="polite"><span class="session-icon">◷</span><span><strong>Prochaine session</strong><small>Pas encore planifiée</small></span><span class="session-arrow">↗</span></div>
+        </section>
+      </div>
+
+      <footer class="page-footer"><span>Fait pour avancer à ton rythme.</span><span>KAIRN<span class="footer-dot">.</span> <i>TON ESPACE, TON RYTHME</i></span></footer>
+    </main>
+  </div>
+</body>
+</html>
